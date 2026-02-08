@@ -1,0 +1,68 @@
+.section {
+    padding: 8rem 0;
+    background-color: var(--bg-primary);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.title {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    line-height: 1.2;
+}
+
+.comparisonBox {
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.bad {
+    background: rgba(255, 92, 92, 0.05);
+    border-color: rgba(255, 92, 92, 0.2);
+}
+
+.good {
+    background: rgba(56, 229, 77, 0.05);
+    border-color: rgba(56, 229, 77, 0.2);
+}
+
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.listItem {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    font-size: 1.1rem;
+}
+
+.icon {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.badText {
+    color: var(--color-warning);
+}
+
+.goodText {
+    color: var(--accent-secondary);
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}

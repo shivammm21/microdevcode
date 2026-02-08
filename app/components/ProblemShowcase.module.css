@@ -1,0 +1,110 @@
+.section {
+    padding: 6rem 0;
+    background-color: var(--bg-secondary);
+    /* Alternating background */
+}
+
+.header {
+    margin-bottom: 4rem;
+    text-align: center;
+}
+
+.title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.card:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.cardHeader {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cardBody {
+    padding: 1.5rem;
+}
+
+.problemTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.difficulty {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.beginner {
+    background: rgba(56, 229, 77, 0.1);
+    color: var(--accent-secondary);
+}
+
+.intermediate {
+    background: rgba(255, 189, 46, 0.1);
+    color: #FFBD2E;
+}
+
+.advanced {
+    background: rgba(255, 92, 92, 0.1);
+    color: var(--color-warning);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tag {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    padding: 0.25rem 0.75rem;
+    border-radius: 99px;
+    border: 1px solid var(--border-color);
+}
+
+.metrics {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+}
+
+.metricValue {
+    color: var(--text-primary);
+    font-weight: 600;
+}

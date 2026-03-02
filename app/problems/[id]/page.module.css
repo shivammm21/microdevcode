@@ -1,0 +1,749 @@
+/* ── Top action bar ── */
+.topBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    height: 48px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 1rem;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Left */
+.topLeft {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.15s;
+    white-space: nowrap;
+}
+
+.backLink:hover {
+    color: var(--accent-primary);
+}
+
+.topDivider {
+    color: var(--border-color);
+    font-size: 0.9rem;
+    user-select: none;
+}
+
+.topLogo {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.topLogoAccent {
+    color: var(--accent-primary);
+}
+
+/* Center */
+.topCenter {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* Right */
+.topRight {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    justify-content: flex-end;
+}
+
+.loginLink {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+.loginLink:hover {
+    color: var(--text-primary);
+}
+
+.signupLink {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    text-decoration: none;
+    border: 1px solid rgba(76, 201, 240, 0.35);
+    border-radius: 0.4rem;
+    padding: 0.3rem 0.75rem;
+    transition: background 0.15s;
+}
+
+.signupLink:hover {
+    background: rgba(76, 201, 240, 0.1);
+}
+
+/* Buttons */
+.runBtn,
+.submitBtn {
+    padding: 0.38rem 1rem;
+    border-radius: 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: var(--font-inter), sans-serif;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.18s, background 0.15s;
+}
+
+.runBtn {
+    background: rgba(76, 201, 240, 0.12);
+    color: var(--accent-primary);
+    border: 1px solid rgba(76, 201, 240, 0.3);
+}
+
+.runBtn:hover {
+    background: rgba(76, 201, 240, 0.22);
+}
+
+.submitBtn {
+    background: var(--accent-secondary);
+    color: #0e0e11;
+}
+
+.submitBtn:hover {
+    opacity: 0.88;
+}
+
+.runBtn:disabled,
+.submitBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.loading {
+    opacity: 0.6;
+}
+
+/* ── Main split layout ── */
+.layout {
+    display: flex;
+    height: calc(100vh - 48px);
+    margin-top: 48px;
+    overflow: hidden;
+}
+
+/* ── Left panel ── */
+.leftPanel {
+    /* width set by inline style via JS */
+    min-width: 200px;
+    max-width: 70%;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-primary);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* ── Vertical splitter ── */
+.vSplitter {
+    width: 5px;
+    cursor: col-resize;
+    background: var(--border-color);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    position: relative;
+    z-index: 5;
+}
+
+.vSplitter:hover,
+.vSplitter:active {
+    background: rgba(76, 201, 240, 0.4);
+}
+
+.vSplitterHandle {
+    width: 2px;
+    height: 32px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    flex-shrink: 0;
+}
+
+.tab {
+    padding: 0.65rem 1.1rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    font-family: var(--font-inter), sans-serif;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.tab:hover {
+    color: var(--text-primary);
+}
+
+.tabActive {
+    color: var(--accent-primary);
+    border-bottom-color: var(--accent-primary);
+}
+
+/* Scrollable content */
+.leftContent {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+}
+
+/* Problem header */
+.problemHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.problemName {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+}
+
+.metaRow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.22rem 0.7rem;
+    border-radius: 999px;
+}
+
+.easy {
+    color: #22c55e;
+    background: rgba(34, 197, 94, 0.1);
+}
+
+.medium {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.1);
+}
+
+.hard {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.acceptance {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.tagRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.tag {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    padding: 0.2rem 0.65rem;
+}
+
+/* Sections */
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.sectionLabel {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.02em;
+}
+
+.descText {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    white-space: pre-line;
+}
+
+/* Code block (examples) */
+.codeBlock {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 0.6rem;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.codeLabel {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.pre {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.82rem;
+    color: var(--text-primary);
+    margin: 0;
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+/* Constraints */
+.constraintList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.constraintItem {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+}
+
+.constraintItem::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--accent-primary);
+}
+
+/* Empty / hints tabs */
+.emptyTab {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+}
+
+.hintsTab {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.hint {
+    background: rgba(76, 201, 240, 0.05);
+    border: 1px solid rgba(76, 201, 240, 0.15);
+    border-radius: 0.75rem;
+    padding: 1rem 1.1rem;
+}
+
+.hint strong {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    margin-bottom: 0.4rem;
+}
+
+.hint p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.hint code {
+    background: rgba(76, 201, 240, 0.1);
+    color: var(--accent-primary);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    font-size: 0.82em;
+}
+
+/* ── Right panel ── */
+.rightPanel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #0d1117;
+    overflow: hidden;
+}
+
+/* Editor toolbar */
+.editorToolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.45rem 0.85rem;
+    background: var(--bg-secondary);
+    flex-shrink: 0;
+}
+
+/* File tabs (Controller / Service / Repository) */
+.fileTabs {
+    display: flex;
+    background: #0d1117;
+    border-bottom: 1px solid var(--border-color);
+    border-top: 1px solid var(--border-color);
+    flex-shrink: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.fileTabs::-webkit-scrollbar {
+    display: none;
+}
+
+.fileTab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #8b949e;
+    font-family: var(--font-mono), monospace;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s, background 0.15s;
+}
+
+.fileTab:hover {
+    color: #c9d1d9;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.fileTabActive {
+    color: var(--accent-primary);
+    border-bottom-color: var(--accent-primary);
+    background: rgba(76, 201, 240, 0.05);
+}
+
+.fileTabIcon {
+    font-size: 0.75rem;
+}
+
+
+/* Custom framework dropdown */
+.dropdownWrapper {
+    position: relative;
+}
+
+.dropdownTrigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: 0.45rem;
+    color: var(--text-primary);
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.35rem 0.75rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    white-space: nowrap;
+}
+
+.dropdownTrigger:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.frameworkDot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+.frameworkLabel {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.frameworkLang {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 3px;
+    padding: 0.05em 0.4em;
+}
+
+/* Backdrop */
+.dropdownBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+}
+
+/* Menu */
+.dropdownMenu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 10;
+    width: 240px;
+    background: #ffffff;
+    border: 1px solid #e4e4e4;
+    border-radius: 0.65rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    animation: fadeDown 0.14s ease;
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdownHeader {
+    padding: 0.6rem 0.9rem 0.4rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6b7280;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.dropdownOption {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.55rem 0.9rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-inter), sans-serif;
+    text-align: left;
+    transition: background 0.12s;
+}
+
+.dropdownOption:hover {
+    background: #f5f5f5;
+}
+
+.dropdownOptionActive {
+    background: #f0f9ff;
+}
+
+.dropdownOptionLabel {
+    flex: 1;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #111827;
+}
+
+.dropdownOptionLang {
+    font-size: 0.72rem;
+    color: #6b7280;
+    background: #f3f4f6;
+    border-radius: 3px;
+    padding: 0.05em 0.5em;
+}
+
+.resetBtn {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 0.4rem;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-family: var(--font-inter), sans-serif;
+    padding: 0.28rem 0.7rem;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.resetBtn:hover {
+    color: var(--text-primary);
+    border-color: var(--text-secondary);
+}
+
+/* Code editor textarea */
+/* Wrapper for CodeMirror so it fills the flex panel */
+.editorWrapper {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.editorWrapper .cm-editor {
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    font-family: var(--font-mono), monospace;
+}
+
+.editorWrapper .cm-scroller {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    overflow: auto;
+}
+
+/* Legacy textarea style kept for reference; editor now uses CodeMirror */
+.editor {
+    flex: 1;
+    width: 100%;
+    background: #0d1117;
+    color: #c9d1d9;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    padding: 1rem 1.25rem;
+    border: none;
+    outline: none;
+    resize: none;
+    tab-size: 2;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+}
+
+/* ── Horizontal splitter ── */
+.hSplitter {
+    height: 5px;
+    cursor: row-resize;
+    background: var(--border-color);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+}
+
+.hSplitter:hover,
+.hSplitter:active {
+    background: rgba(76, 201, 240, 0.4);
+}
+
+.hSplitterHandle {
+    height: 2px;
+    width: 32px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Console */
+.console {
+    background: #0a0a0d;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.consoleHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 1rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+
+.consoleOutput {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.82rem;
+    color: #c9d1d9;
+    padding: 0.75rem 1.25rem 1rem;
+    margin: 0;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    max-height: 180px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+    }
+
+    .leftPanel {
+        width: 100%;
+        min-width: unset;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        max-height: 50vh;
+    }
+
+    .rightPanel {
+        min-height: 60vh;
+    }
+}

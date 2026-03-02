@@ -43,7 +43,7 @@ export default function HowItWorks() {
                 <h2 className={styles.title}>How It Works</h2>
                 <div className={styles.grid}>
                     {steps.map((step, index) => (
-                        <div key={index} className={styles.card}>
+                        <div key={index} className={styles.card} data-step={`0${index + 1}`}>
                             <div className={styles.icon}>
                                 {step.icon}
                             </div>

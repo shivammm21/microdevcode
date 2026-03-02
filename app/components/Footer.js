@@ -32,7 +32,7 @@ export default function Footer() {
 
                 <div className={styles.column}>
                     <span className={styles.columnTitle}>Company</span>
-                    <Link href="#" className={styles.link}>About</Link>
+                    <Link href="/about" className={styles.link}>About</Link>
                     <Link href="#" className={styles.link}>GitHub</Link>
                     <Link href="#" className={styles.link}>Twitter</Link>
                 </div>

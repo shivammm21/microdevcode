@@ -1,0 +1,396 @@
+/* Signup Page — matches login design */
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-primary);
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 1rem;
+}
+
+.grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(76, 201, 240, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.page::before,
+.page::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(120px);
+    z-index: 0;
+}
+
+.page::before {
+    width: 500px;
+    height: 500px;
+    background: rgba(56, 229, 77, 0.07);
+    top: -150px;
+    right: -150px;
+}
+
+.page::after {
+    width: 400px;
+    height: 400px;
+    background: rgba(76, 201, 240, 0.07);
+    bottom: -100px;
+    left: -100px;
+}
+
+.card {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 440px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 1.25rem;
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-bottom: 1.75rem;
+    letter-spacing: -0.02em;
+}
+
+.logoAccent {
+    color: var(--accent-primary);
+}
+
+.heading {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.4rem;
+}
+
+.subheading {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.75rem;
+}
+
+/* Social Buttons */
+.socialGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 1.5rem;
+}
+
+.socialBtn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.72rem 1rem;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 0.6rem;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font-inter), sans-serif;
+    transition: background 0.18s, border-color 0.18s, transform 0.1s;
+}
+
+.socialBtn:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(76, 201, 240, 0.35);
+    transform: translateY(-1px);
+}
+
+.socialBtn:active {
+    transform: translateY(0);
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.dividerLine {
+    flex: 1;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.dividerText {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+/* Form */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.input {
+    width: 100%;
+    padding: 0.72rem 0.9rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 0.6rem;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-family: var(--font-inter), sans-serif;
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+.input:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.12);
+}
+
+.inputError {
+    border-color: var(--color-warning) !important;
+    box-shadow: 0 0 0 3px rgba(255, 92, 92, 0.12) !important;
+}
+
+.errorBlock {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: var(--color-warning);
+    background: rgba(255, 92, 92, 0.08);
+    border: 1px solid rgba(255, 92, 92, 0.2);
+    border-radius: 8px;
+}
+
+.optional {
+    font-weight: 400;
+    color: var(--text-secondary);
+    font-size: 0.8em;
+}
+
+.errorMsg {
+    font-size: 0.78rem;
+    color: var(--color-warning);
+}
+
+/* Password wrapper */
+.passwordWrapper {
+    position: relative;
+}
+
+.passwordWrapper .input {
+    padding-right: 2.75rem;
+}
+
+.eyeBtn {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    transition: color 0.15s;
+}
+
+.eyeBtn:hover {
+    color: var(--text-primary);
+}
+
+/* Password strength */
+.strengthWrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.3rem;
+}
+
+.strengthBars {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+}
+
+.strengthBar {
+    flex: 1;
+    height: 3px;
+    border-radius: 99px;
+    background: var(--border-color);
+    transition: background 0.25s;
+}
+
+.strengthLabel {
+    font-size: 0.75rem;
+    font-weight: 600;
+    min-width: 44px;
+    text-align: right;
+}
+
+/* Strength levels */
+.weak .strengthBar,
+.strengthBar.weak {
+    background: var(--color-warning);
+}
+
+.weak {
+    color: var(--color-warning);
+}
+
+.fair .strengthBar,
+.strengthBar.fair {
+    background: #f59e0b;
+}
+
+.fair {
+    color: #f59e0b;
+}
+
+.good .strengthBar,
+.strengthBar.good {
+    background: #3b82f6;
+}
+
+.good {
+    color: #3b82f6;
+}
+
+.strong .strengthBar,
+.strengthBar.strong {
+    background: var(--accent-secondary);
+}
+
+.strong {
+    color: var(--accent-secondary);
+}
+
+/* Checkbox */
+.checkboxLabel {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.checkbox {
+    margin-top: 2px;
+    accent-color: var(--accent-primary);
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.termLink {
+    color: var(--accent-primary);
+    text-decoration: none;
+    transition: opacity 0.15s;
+}
+
+.termLink:hover {
+    opacity: 0.75;
+}
+
+/* Submit */
+.submitBtn {
+    width: 100%;
+    padding: 0.8rem;
+    background: var(--accent-secondary);
+    color: #0E0E11;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: var(--font-inter), sans-serif;
+    border: none;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    margin-top: 0.25rem;
+    transition: opacity 0.18s, transform 0.1s, box-shadow 0.18s;
+    letter-spacing: -0.01em;
+    box-shadow: 0 0 24px rgba(56, 229, 77, 0.2);
+}
+
+.submitBtn:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+    box-shadow: 0 0 32px rgba(56, 229, 77, 0.35);
+}
+
+.submitBtn:active {
+    transform: translateY(0);
+}
+
+/* Login CTA */
+.loginText {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.loginLink {
+    color: var(--accent-primary);
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.15s;
+}
+
+.loginLink:hover {
+    opacity: 0.75;
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: 2rem 1.25rem;
+        border-radius: 1rem;
+    }
+
+    .heading {
+        font-size: 1.5rem;
+    }
+}

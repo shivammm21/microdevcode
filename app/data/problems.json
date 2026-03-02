@@ -1,0 +1,631 @@
+[
+    {
+        "id": 1,
+        "title": "OTP Verification Service",
+        "difficulty": "Easy",
+        "tags": [
+            "REST API",
+            "Redis",
+            "Auth"
+        ],
+        "acceptance": 74.2,
+        "description": "Design a One-Time Password (OTP) Verification Service.\n\nThe service must:\n1. POST /otp/request — generate a 6-digit OTP, store in Redis with 5-min TTL, return requestId.\n2. POST /otp/verify  — validate OTP against Redis, enforce max 3 attempts, return verified status.",
+        "examples": [
+            {
+                "label": "Request OTP",
+                "input": "POST /otp/request\n{ \"phone\": \"+91-9876543210\" }",
+                "output": "{ \"requestId\": \"req_abc123\", \"expiresIn\": 300 }"
+            },
+            {
+                "label": "Verify OTP",
+                "input": "POST /otp/verify\n{ \"requestId\": \"req_abc123\", \"otp\": \"482910\" }",
+                "output": "{ \"verified\": true }"
+            }
+        ],
+        "constraints": [
+            "OTP expires in exactly 5 minutes",
+            "Max 3 verification attempts per requestId",
+            "p99 latency < 100ms under 500 req/s",
+            "Use Redis — no in-memory maps",
+            "Return HTTP 429 after exceeding retry limit"
+        ]
+    },
+    {
+        "id": 2,
+        "title": "URL Shortener with Analytics",
+        "difficulty": "Easy",
+        "tags": [
+            "REST API",
+            "Database",
+            "Cache"
+        ],
+        "acceptance": 68.5,
+        "description": "Build a URL shortener service with click analytics.\n\nEndpoints:\n1. POST /shorten — accept a long URL, return a short code (e.g. abc123).\n2. GET  /:code   — redirect to original URL, record analytics (IP, timestamp, user-agent).\n3. GET  /:code/stats — return total clicks, top referrers, clicks per day.",
+        "examples": [
+            {
+                "label": "Shorten",
+                "input": "POST /shorten\n{ \"url\": \"https://example.com/very/long/path\" }",
+                "output": "{ \"shortCode\": \"abc123\", \"shortUrl\": \"https://mdc.sh/abc123\" }"
+            },
+            {
+                "label": "Stats",
+                "input": "GET /abc123/stats",
+                "output": "{ \"clicks\": 142, \"uniqueVisitors\": 98, \"topCountries\": [\"IN\", \"US\"] }"
+            }
+        ],
+        "constraints": [
+            "Short codes must be unique and 6 characters",
+            "Redirect latency < 50ms (use Redis cache)",
+            "Store analytics in a time-series-friendly structure",
+            "Handle 10,000 redirects/sec"
+        ]
+    },
+    {
+        "id": 3,
+        "title": "Rate Limiter Middleware",
+        "difficulty": "Easy",
+        "tags": [
+            "Middleware",
+            "Redis",
+            "Algorithms"
+        ],
+        "acceptance": 62.1,
+        "description": "Implement a configurable rate-limiter middleware using the sliding window counter algorithm.\n\nThe limiter must:\n1. Allow N requests per window per client (identified by IP or API key).\n2. Return HTTP 429 with Retry-After header when limit is exceeded.\n3. Support per-route configuration (e.g. /login: 5/min, /api: 100/min).",
+        "examples": [
+            {
+                "label": "Allowed",
+                "input": "GET /api/data\nX-API-Key: key_abc\n(requests: 45/100)",
+                "output": "HTTP 200\nX-RateLimit-Remaining: 55\nX-RateLimit-Reset: 1708512000"
+            },
+            {
+                "label": "Throttled",
+                "input": "GET /api/data\nX-API-Key: key_abc\n(requests: 100/100)",
+                "output": "HTTP 429\nRetry-After: 43"
+            }
+        ],
+        "constraints": [
+            "Sliding window algorithm (not fixed window)",
+            "Redis-backed — survives restarts",
+            "Per-route limits configurable without deploy",
+            "Add rate-limit headers to every response"
+        ]
+    },
+    {
+        "id": 4,
+        "title": "High-Speed User API",
+        "difficulty": "Medium",
+        "tags": [
+            "Microservices",
+            "Database",
+            "Optimization"
+        ],
+        "acceptance": 51.3,
+        "description": "Build a User CRUD API that handles 5,000 req/s with p99 < 20ms.\n\nEndpoints:\n1. POST /users       — create user (name, email, password hash).\n2. GET  /users/:id   — fetch user (Redis cache-aside).\n3. PUT  /users/:id   — update user, invalidate cache.\n4. DELETE /users/:id — soft-delete.\n\nAchieve speed via connection pooling, cache-aside with Redis, and query optimisation.",
+        "examples": [
+            {
+                "label": "Create",
+                "input": "POST /users\n{ \"name\": \"Alice\", \"email\": \"alice@ex.com\", \"password\": \"hashed\" }",
+                "output": "HTTP 201\n{ \"id\": \"usr_xyz\", \"createdAt\": \"2026-02-21T08:00:00Z\" }"
+            },
+            {
+                "label": "Fetch",
+                "input": "GET /users/usr_xyz",
+                "output": "{ \"id\": \"usr_xyz\", \"name\": \"Alice\", \"email\": \"alice@ex.com\" }"
+            }
+        ],
+        "constraints": [
+            "p99 GET latency < 20ms",
+            "Cache-aside with 60s TTL",
+            "DB connection pool size ≤ 20",
+            "No N+1 queries",
+            "Soft-delete only — no hard deletes"
+        ]
+    },
+    {
+        "id": 5,
+        "title": "JWT Auth with Refresh Tokens",
+        "difficulty": "Medium",
+        "tags": [
+            "Security",
+            "Auth",
+            "REST API"
+        ],
+        "acceptance": 48.7,
+        "solved": false,
+        "description": "Implement a complete JWT authentication system with access and refresh tokens.\n\nEndpoints:\n1. POST /auth/login   — return short-lived access token (15m) + long-lived refresh token (7d).\n2. POST /auth/refresh — verify refresh token, return new access token.\n3. POST /auth/logout  — revoke refresh token (store revoked list in Redis).\n4. GET  /auth/me      — protected route, return current user.",
+        "examples": [
+            {
+                "label": "Login",
+                "input": "POST /auth/login\n{ \"email\": \"user@ex.com\", \"password\": \"secret\" }",
+                "output": "{ \"accessToken\": \"eyJ...\", \"refreshToken\": \"dGhp...\", \"expiresIn\": 900 }"
+            },
+            {
+                "label": "Refresh",
+                "input": "POST /auth/refresh\n{ \"refreshToken\": \"dGhp...\" }",
+                "output": "{ \"accessToken\": \"eyJ...\", \"expiresIn\": 900 }"
+            }
+        ],
+        "constraints": [
+            "Access token TTL: 15 minutes",
+            "Refresh token TTL: 7 days, stored in Redis",
+            "Revoked tokens must be rejected immediately",
+            "Use RS256 (asymmetric) signing",
+            "Rotate refresh token on every use"
+        ]
+    },
+    {
+        "id": 6,
+        "title": "Distributed Task Queue",
+        "difficulty": "Medium",
+        "tags": [
+            "Queue",
+            "Redis",
+            "Concurrency"
+        ],
+        "acceptance": 42.0,
+        "solved": false,
+        "description": "Build a task queue system with producers and consumers.\n\n1. POST /jobs — enqueue a job with payload and optional delay.\n2. Workers pull jobs, execute, and mark done/failed.\n3. GET  /jobs/:id — return job status and result.\n4. Support retries (max 3) with exponential backoff on failure.",
+        "examples": [
+            {
+                "label": "Enqueue",
+                "input": "POST /jobs\n{ \"type\": \"sendEmail\", \"payload\": { \"to\": \"a@b.com\" }, \"delay\": 30 }",
+                "output": "{ \"jobId\": \"job_123\", \"status\": \"queued\" }"
+            },
+            {
+                "label": "Status",
+                "input": "GET /jobs/job_123",
+                "output": "{ \"jobId\": \"job_123\", \"status\": \"completed\", \"result\": { \"sent\": true } }"
+            }
+        ],
+        "constraints": [
+            "Redis Lists or Sorted Sets for the queue",
+            "At-least-once delivery semantics",
+            "Exponential backoff: 1s, 2s, 4s",
+            "Dead-letter queue after 3 failures",
+            "Concurrency: 10 workers, no double-processing"
+        ]
+    },
+    {
+        "id": 7,
+        "title": "WebSocket Chat Server",
+        "difficulty": "Medium",
+        "tags": [
+            "WebSocket",
+            "Concurrency",
+            "Pub/Sub"
+        ],
+        "acceptance": 39.4,
+        "solved": false,
+        "description": "Build a real-time chat server using WebSockets and Redis Pub/Sub for multi-instance scaling.\n\n1. WS /chat/:roomId — join a room, receive and broadcast messages.\n2. POST /rooms      — create a new room.\n3. GET  /rooms/:id/history — return last 50 messages.\n4. Scale horizontally: multiple Node instances share state via Redis Pub/Sub.",
+        "examples": [
+            {
+                "label": "Join & Send",
+                "input": "WS /chat/room_xyz\n{ \"type\": \"message\", \"text\": \"Hello!\" }",
+                "output": "{ \"type\": \"message\", \"from\": \"Alice\", \"text\": \"Hello!\", \"ts\": 1708512000 }"
+            },
+            {
+                "label": "History",
+                "input": "GET /rooms/room_xyz/history",
+                "output": "{ \"messages\": [{\"from\": \"Alice\", \"text\": \"Hello!\"}] }"
+            }
+        ],
+        "constraints": [
+            "Support 10,000 concurrent WebSocket connections",
+            "Redis Pub/Sub for cross-instance message fan-out",
+            "Messages persisted in Redis Lists (capped at 1000)",
+            "Heartbeat ping every 30s to detect dead connections"
+        ]
+    },
+    {
+        "id": 8,
+        "title": "File Upload Service (S3-Like)",
+        "difficulty": "Medium",
+        "tags": [
+            "Storage",
+            "Streaming",
+            "REST API"
+        ],
+        "acceptance": 44.8,
+        "solved": false,
+        "description": "Build a file upload and storage service.\n\n1. POST /files/upload    — stream upload (multipart), store to disk/S3, return fileId.\n2. GET  /files/:id       — stream file back to client.\n3. DELETE /files/:id     — delete file.\n4. POST /files/presign   — generate a presigned upload URL (valid 15 min).\n\nHandle large files (up to 5GB) efficiently using streaming.",
+        "examples": [
+            {
+                "label": "Upload",
+                "input": "POST /files/upload\nContent-Type: multipart/form-data\n[binary data 2.3 MB]",
+                "output": "{ \"fileId\": \"f_abc\", \"size\": 2411724, \"mimeType\": \"image/png\" }"
+            },
+            {
+                "label": "Presign",
+                "input": "POST /files/presign\n{ \"filename\": \"video.mp4\", \"size\": 1073741824 }",
+                "output": "{ \"uploadUrl\": \"https://storage/../?token=xyz\", \"expiresIn\": 900 }"
+            }
+        ],
+        "constraints": [
+            "Stream uploads — no full buffering in memory",
+            "Max file size: 5GB",
+            "MIME type validation (whitelist)",
+            "Store metadata in DB, file in object storage",
+            "Presigned URL must expire after 15 minutes"
+        ]
+    },
+    {
+        "id": 9,
+        "title": "Real-Time Leaderboard",
+        "difficulty": "Medium",
+        "tags": [
+            "Redis",
+            "Sorted Sets",
+            "Pub/Sub"
+        ],
+        "acceptance": 38.2,
+        "solved": false,
+        "description": "Build a real-time game leaderboard using Redis Sorted Sets.\n\n1. POST /scores        — submit a score for a user.\n2. GET  /leaderboard   — return top-N players with rank.\n3. GET  /leaderboard/:userId — return a user's rank + surrounding N players.\n4. WebSocket /live     — push leaderboard changes in real time.",
+        "examples": [
+            {
+                "label": "Submit",
+                "input": "POST /scores\n{ \"userId\": \"u1\", \"score\": 9500 }",
+                "output": "{ \"rank\": 3, \"previousRank\": 7 }"
+            },
+            {
+                "label": "Top 10",
+                "input": "GET /leaderboard?limit=10",
+                "output": "{ \"entries\": [{ \"rank\": 1, \"userId\": \"u5\", \"score\": 12000 }] }"
+            }
+        ],
+        "constraints": [
+            "Use Redis ZADD / ZRANK / ZRANGE",
+            "Leaderboard updates must reflect in < 100ms",
+            "Support weekly, monthly, all-time boards",
+            "WebSocket push on rank change"
+        ]
+    },
+    {
+        "id": 10,
+        "title": "Idempotent Payment API",
+        "difficulty": "Hard",
+        "tags": [
+            "Distributed Systems",
+            "Database",
+            "Security"
+        ],
+        "acceptance": 28.1,
+        "solved": false,
+        "description": "Build a payment processing API that is fully idempotent.\n\n1. POST /payments — create a payment (idempotency key in header).\n2. GET  /payments/:id — fetch payment status.\n3. POST /payments/:id/refund — issue a refund.\n\nDuplicate requests with the same Idempotency-Key must return the same result without double-charging.",
+        "examples": [
+            {
+                "label": "Charge",
+                "input": "POST /payments\nIdempotency-Key: idem_xyz\n{ \"amount\": 5000, \"currency\": \"INR\", \"source\": \"tok_abc\" }",
+                "output": "{ \"paymentId\": \"pay_123\", \"status\": \"succeeded\" }"
+            },
+            {
+                "label": "Duplicate",
+                "input": "POST /payments\nIdempotency-Key: idem_xyz\n{ \"amount\": 5000, ... }",
+                "output": "{ \"paymentId\": \"pay_123\", \"status\": \"succeeded\" } (cached, no double charge)"
+            }
+        ],
+        "constraints": [
+            "Idempotency-Key stored in Redis with 24h TTL",
+            "Exactly-once processing using DB transaction",
+            "Refunds must not exceed original charge",
+            "All amounts in smallest currency unit (paise/cents)",
+            "Webhook fired on status change"
+        ]
+    },
+    {
+        "id": 11,
+        "title": "Event-Driven Order System",
+        "difficulty": "Hard",
+        "tags": [
+            "Kafka",
+            "Microservices",
+            "CQRS"
+        ],
+        "acceptance": 22.6,
+        "solved": false,
+        "description": "Build an order management system using event-driven architecture.\n\nServices: Order Service, Inventory Service, Notification Service.\n1. POST /orders — place order, emit OrderPlaced event to Kafka.\n2. Inventory Service consumes OrderPlaced, reserves stock, emits StockReserved.\n3. Notification Service emails customer on order confirmation.\n4. GET /orders/:id — query order read-model (CQRS).",
+        "examples": [
+            {
+                "label": "Place Order",
+                "input": "POST /orders\n{ \"userId\": \"u1\", \"items\": [{ \"sku\": \"SKU1\", \"qty\": 2 }] }",
+                "output": "{ \"orderId\": \"ord_123\", \"status\": \"processing\" }"
+            },
+            {
+                "label": "Query",
+                "input": "GET /orders/ord_123",
+                "output": "{ \"orderId\": \"ord_123\", \"status\": \"confirmed\", \"items\": [...] }"
+            }
+        ],
+        "constraints": [
+            "Kafka topics: order.placed, stock.reserved, order.confirmed",
+            "At-least-once Kafka delivery with idempotent consumers",
+            "CQRS: separate read and write models",
+            "Saga pattern for distributed transaction rollback"
+        ]
+    },
+    {
+        "id": 12,
+        "title": "Consistent Hashing Load Balancer",
+        "difficulty": "Hard",
+        "tags": [
+            "Algorithms",
+            "Distributed Systems"
+        ],
+        "acceptance": 18.9,
+        "solved": false,
+        "description": "Implement a consistent hashing ring to distribute requests across backend nodes.\n\n1. POST /nodes — add a new backend node (with virtual nodes).\n2. DELETE /nodes/:id — remove a node (minimal key remapping).\n3. GET /route?key=X — return which node handles key X.\n4. Implement virtual nodes (150 per server) for uniform distribution.",
+        "examples": [
+            {
+                "label": "Add Node",
+                "input": "POST /nodes\n{ \"id\": \"node-1\", \"address\": \"10.0.0.1:8080\" }",
+                "output": "{ \"node\": \"node-1\", \"virtualNodes\": 150, \"ringSize\": 150 }"
+            },
+            {
+                "label": "Route",
+                "input": "GET /route?key=user_12345",
+                "output": "{ \"key\": \"user_12345\", \"node\": \"node-2\", \"address\": \"10.0.0.2:8080\" }"
+            }
+        ],
+        "constraints": [
+            "Virtual nodes: 150 per physical server",
+            "Use SHA-256 for key hashing",
+            "Node removal remaps < 1/N of keys",
+            "O(log N) routing via sorted ring"
+        ]
+    },
+    {
+        "id": 13,
+        "title": "Distributed Caching Layer",
+        "difficulty": "Hard",
+        "tags": [
+            "Cache",
+            "Distributed Systems",
+            "Redis"
+        ],
+        "acceptance": 24.3,
+        "solved": false,
+        "description": "Build a distributed cache layer with cache-aside, write-through, and TTL-based eviction.\n\n1. GET  /cache/:key        — return value (miss → fetch from DB → warm cache).\n2. PUT  /cache/:key        — set value with optional TTL.\n3. DELETE /cache/:key      — invalidate.\n4. GET  /cache/stats       — hit rate, miss rate, memory usage.\n\nProtect DB from thundering herd using probabilistic early expiration.",
+        "examples": [
+            {
+                "label": "Cache Hit",
+                "input": "GET /cache/product:123",
+                "output": "{ \"value\": { \"name\": \"Widget\" }, \"source\": \"cache\", \"ttl\": 287 }"
+            },
+            {
+                "label": "Cache Miss",
+                "input": "GET /cache/product:999",
+                "output": "{ \"value\": { \"name\": \"Gadget\" }, \"source\": \"db\", \"ttl\": 300 }"
+            }
+        ],
+        "constraints": [
+            "Redis as cache backend",
+            "Probabilistic early expiration (PER) to prevent stampede",
+            "Support LRU and LFU eviction policies",
+            "Cache invalidation on DB write"
+        ]
+    },
+    {
+        "id": 14,
+        "title": "API Gateway with Circuit Breaker",
+        "difficulty": "Hard",
+        "tags": [
+            "Resilience",
+            "Microservices",
+            "Patterns"
+        ],
+        "acceptance": 20.7,
+        "solved": false,
+        "description": "Build an API Gateway with circuit breaker, retry, and timeout patterns.\n\n1. GET /gateway/:service/* — proxy request to upstream service.\n2. Circuit Breaker: open after 5 failures in 10s, half-open after 30s.\n3. Retry: up to 3 times with exponential backoff for 5xx errors.\n4. GET /health/circuits — return state of all circuit breakers.",
+        "examples": [
+            {
+                "label": "Proxy OK",
+                "input": "GET /gateway/users/123",
+                "output": "{ \"id\": 123, \"name\": \"Alice\" } (proxied from users-service)"
+            },
+            {
+                "label": "Open Circuit",
+                "input": "GET /gateway/payments/charge",
+                "output": "HTTP 503\n{ \"error\": \"Service unavailable\", \"retryAfter\": 30 }"
+            }
+        ],
+        "constraints": [
+            "Circuit states: CLOSED → OPEN → HALF-OPEN",
+            "Failure threshold: 5 errors in 10s window",
+            "Recovery timeout: 30 seconds",
+            "Timeout per upstream call: 5 seconds",
+            "Track metrics per upstream service"
+        ]
+    },
+    {
+        "id": 15,
+        "title": "Search Autocomplete Service",
+        "difficulty": "Medium",
+        "tags": [
+            "Trie",
+            "Algorithms",
+            "REST API"
+        ],
+        "acceptance": 45.5,
+        "solved": false,
+        "description": "Build a real-time search autocomplete service.\n\n1. POST /index — index a new search term.\n2. GET  /suggest?q=pre — return top-5 completions ranked by frequency.\n3. POST /search — log a search query (increments frequency).\n\nUse a Trie or Redis ZRANGEBYLEX for efficient prefix matching.",
+        "examples": [
+            {
+                "label": "Suggest",
+                "input": "GET /suggest?q=micro",
+                "output": "{ \"suggestions\": [\"microservices\", \"microdev\", \"microcontroller\"] }"
+            },
+            {
+                "label": "Index",
+                "input": "POST /index\n{ \"term\": \"distributed systems\" }",
+                "output": "{ \"indexed\": true }"
+            }
+        ],
+        "constraints": [
+            "Response time < 10ms",
+            "Top suggestions ranked by search frequency",
+            "Support incremental character-by-character queries",
+            "Redis ZRANGEBYLEX or in-memory Trie"
+        ]
+    },
+    {
+        "id": 16,
+        "title": "Multi-Tenant SaaS Auth",
+        "difficulty": "Hard",
+        "tags": [
+            "Auth",
+            "Security",
+            "Distributed Systems"
+        ],
+        "acceptance": 17.4,
+        "solved": false,
+        "description": "Build a multi-tenant authentication system where each tenant has isolated users and roles.\n\n1. POST /tenants         — create a new tenant (organisation).\n2. POST /tenants/:id/users — invite user to tenant.\n3. POST /auth/login      — return tenant-scoped JWT.\n4. Middleware validates tenant context on every request.\n5. Role-based access control (RBAC): owner, admin, member.",
+        "examples": [
+            {
+                "label": "Login",
+                "input": "POST /auth/login\n{ \"email\": \"a@acme.com\", \"password\": \"...\", \"tenantId\": \"acme\" }",
+                "output": "{ \"token\": \"eyJ...\", \"tenant\": \"acme\", \"role\": \"admin\" }"
+            },
+            {
+                "label": "Protected",
+                "input": "GET /api/data\nAuthorization: Bearer eyJ...",
+                "output": "{ \"data\": [...] } (scoped to tenant acme)"
+            }
+        ],
+        "constraints": [
+            "Tenant data must be fully isolated",
+            "JWT contains tenantId and role claims",
+            "RBAC: owner > admin > member permissions",
+            "Tenant subdomain routing: acme.app.com"
+        ]
+    },
+    {
+        "id": 17,
+        "title": "p99 Latency Optimisation",
+        "difficulty": "Hard",
+        "tags": [
+            "Optimization",
+            "Database",
+            "Profiling"
+        ],
+        "acceptance": 15.2,
+        "solved": false,
+        "description": "You are given a slow User Profile API. Optimise it to achieve p99 < 50ms under 1000 req/s.\n\nThe current API:\n1. Fetches user from DB (unindexed query, 200ms avg).\n2. Joins with 3 related tables (N+1 query).\n3. No caching layer.\n4. Serialises 50+ fields per response.\n\nApply: query optimisation, caching, connection pooling, and response trimming.",
+        "examples": [
+            {
+                "label": "Before",
+                "input": "GET /users/123/profile\n(no optimisations)",
+                "output": "HTTP 200 — 340ms p99\nDB queries: 12 (N+1)"
+            },
+            {
+                "label": "After",
+                "input": "GET /users/123/profile\n(optimised)",
+                "output": "HTTP 200 — 18ms p99\nDB queries: 1 (JOIN + index)"
+            }
+        ],
+        "constraints": [
+            "p99 latency < 50ms at 1000 req/s",
+            "Single DB query using JOIN + index",
+            "Redis cache with 120s TTL",
+            "Response must include only necessary fields",
+            "DB connection pool: min 5, max 20"
+        ]
+    },
+    {
+        "id": 18,
+        "title": "Webhook Delivery System",
+        "difficulty": "Medium",
+        "tags": [
+            "Queue",
+            "REST API",
+            "Reliability"
+        ],
+        "acceptance": 36.8,
+        "solved": false,
+        "description": "Build a reliable webhook delivery system.\n\n1. POST /webhooks        — register a webhook endpoint URL + events.\n2. POST /events          — emit an event; system fans out to all matching webhook subscribers.\n3. Retry delivery up to 5 times with exponential backoff on non-2xx response.\n4. GET  /webhooks/:id/deliveries — return delivery history and status.",
+        "examples": [
+            {
+                "label": "Register",
+                "input": "POST /webhooks\n{ \"url\": \"https://app.com/hook\", \"events\": [\"payment.succeeded\"] }",
+                "output": "{ \"webhookId\": \"wh_abc\", \"secret\": \"whsec_...\" }"
+            },
+            {
+                "label": "Delivery",
+                "input": "POST /events\n{ \"type\": \"payment.succeeded\", \"data\": { \"amount\": 5000 } }",
+                "output": "{ \"dispatched\": 3, \"webhookIds\": [\"wh_abc\"] }"
+            }
+        ],
+        "constraints": [
+            "Sign payload with HMAC-SHA256 using webhook secret",
+            "Retry: 5 attempts, backoff: 1s × 2^attempt",
+            "Delivery timeout: 10 seconds",
+            "Dead-letter after 5 failures",
+            "Idempotent delivery with X-Webhook-ID header"
+        ]
+    },
+    {
+        "id": 19,
+        "title": "CQRS with Event Sourcing",
+        "difficulty": "Hard",
+        "tags": [
+            "CQRS",
+            "Event Sourcing",
+            "Patterns"
+        ],
+        "acceptance": 19.1,
+        "solved": false,
+        "description": "Implement a bank account service using CQRS and Event Sourcing.\n\nCommands (write side):\n1. POST /accounts          — open account.\n2. POST /accounts/:id/deposit  — deposit funds (AccountCredited event).\n3. POST /accounts/:id/withdraw — withdraw funds (AccountDebited event).\n\nQueries (read side):\n4. GET /accounts/:id       — return current balance (from read-model).\n5. GET /accounts/:id/events — return full event history.",
+        "examples": [
+            {
+                "label": "Deposit",
+                "input": "POST /accounts/acc_1/deposit\n{ \"amount\": 1000 }",
+                "output": "{ \"event\": \"AccountCredited\", \"balance\": 1000, \"version\": 2 }"
+            },
+            {
+                "label": "History",
+                "input": "GET /accounts/acc_1/events",
+                "output": "[ { \"type\": \"AccountOpened\", \"v\": 1 }, { \"type\": \"AccountCredited\", \"amount\": 1000, \"v\": 2 } ]"
+            }
+        ],
+        "constraints": [
+            "Event store: append-only, never update/delete",
+            "Rebuild read-model by replaying events",
+            "Optimistic concurrency: reject if wrong version",
+            "Snapshot every 50 events for performance"
+        ]
+    },
+    {
+        "id": 20,
+        "title": "Health Check & Metrics API",
+        "difficulty": "Easy",
+        "tags": [
+            "Observability",
+            "REST API",
+            "Monitoring"
+        ],
+        "acceptance": 71.0,
+        "solved": false,
+        "description": "Build a comprehensive health-check and metrics endpoint for a microservice.\n\n1. GET /health        — liveness probe (is the process alive?).\n2. GET /health/ready  — readiness probe (DB + Redis connected?).\n3. GET /metrics       — Prometheus-format metrics: request count, latency histogram, error rate.\n4. Track: uptime, memory usage, request rate per route.",
+        "examples": [
+            {
+                "label": "Health",
+                "input": "GET /health",
+                "output": "HTTP 200\n{ \"status\": \"ok\", \"uptime\": 3842, \"version\": \"1.2.3\" }"
+            },
+            {
+                "label": "Ready",
+                "input": "GET /health/ready",
+                "output": "{ \"status\": \"ok\", \"checks\": { \"db\": \"ok\", \"redis\": \"ok\" } }"
+            },
+            {
+                "label": "Metrics",
+                "input": "GET /metrics",
+                "output": "# HELP http_requests_total\nhttp_requests_total{route=\"/api\"} 1523"
+            }
+        ],
+        "constraints": [
+            "Liveness must respond in < 5ms",
+            "Readiness checks DB and Redis connectivity",
+            "Metrics in Prometheus exposition format",
+            "Track p50, p95, p99 latency per route"
+        ]
+    }
+]

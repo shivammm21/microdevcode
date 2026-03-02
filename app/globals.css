@@ -7,9 +7,7 @@
   --accent-secondary: #38E54D;
   --color-warning: #FF5C5C;
   --border-color: #27272A;
-  
-  --font-inter: var(--font-inter);
-  --font-mono: var(--font-mono);
+
 }
 
 * {
@@ -25,7 +23,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   margin: 0;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -41,7 +44,8 @@ a {
   text-decoration: none;
 }
 
-code, pre {
+code,
+pre {
   font-family: var(--font-mono), monospace;
 }
 
@@ -52,18 +56,44 @@ code, pre {
 }
 
 /* Utilities */
-.text-accent { color: var(--accent-primary); }
-.text-success { color: var(--accent-secondary); }
-.text-warning { color: var(--color-warning); }
+.text-accent {
+  color: var(--accent-primary);
+}
+
+.text-success {
+  color: var(--accent-secondary);
+}
+
+.text-warning {
+  color: var(--color-warning);
+}
 
 /* Animation Keyframes */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes pulse {
-  0% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.05); opacity: 0.8; }
-  100% { transform: scale(1); opacity: 1; }
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }

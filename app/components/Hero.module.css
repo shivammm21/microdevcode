@@ -2,17 +2,46 @@
     padding: 6rem 0;
     overflow: hidden;
     position: relative;
+    /* background-color: var(--bg-primary); Removed to let wave show through or blend */
 }
 
 .heroContainer {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    position: relative;
+    /* Create stacking context */
+    z-index: 10;
+    /* Above canvas */
+    display: flex;
+    flex-direction: column;
     gap: 4rem;
     align-items: center;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .heroContainer {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .content {
+        margin: 0 auto;
+    }
+
+    .ctaGroup {
+        justify-content: center;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
 }
 
 .content {
-    max-width: 600px;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .badge {
@@ -47,142 +76,7 @@
 .ctaGroup {
     display: flex;
     gap: 1rem;
+    justify-content: center;
 }
 
 /* Right Side Visuals - Terminal / Diagram style */
-.visual {
-    position: relative;
-    height: 400px;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 1.5rem;
-    font-family: var(--font-mono);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-}
-
-.terminalHeader {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-}
-
-.dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #27272A;
-}
-
-.dot.red {
-    background: #FF5C5C;
-}
-
-.dot.yellow {
-    background: #FFBD2E;
-}
-
-.dot.green {
-    background: #27C93F;
-}
-
-.codeBlock {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    line-height: 1.6;
-}
-
-.highlight {
-    color: var(--accent-primary);
-}
-
-.string {
-    color: var(--accent-secondary);
-}
-
-.comment {
-    color: #52525B;
-}
-
-.nodeContainer {
-    position: absolute;
-    bottom: 2rem;
-    right: 2rem;
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-}
-
-.serviceNode {
-    background: #27272A;
-    padding: 0.75rem;
-    border-radius: 6px;
-    border: 1px solid #3F3F46;
-    font-size: 0.8rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.25rem;
-    min-width: 80px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-}
-
-.statusDot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent-secondary);
-    box-shadow: 0 0 8px var(--accent-secondary);
-}
-
-.connectionLine {
-    height: 2px;
-    width: 40px;
-    background: #3F3F46;
-    position: relative;
-    overflow: hidden;
-}
-
-.connectionPacket {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 50%;
-    height: 100%;
-    background: var(--accent-primary);
-    animation: flow 1.5s infinite linear;
-}
-
-@keyframes flow {
-    0% {
-        transform: translateX(-100%);
-    }
-
-    100% {
-        transform: translateX(200%);
-    }
-}
-
-@media (max-width: 768px) {
-    .heroContainer {
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
-
-    .content {
-        margin: 0 auto;
-    }
-
-    .ctaGroup {
-        justify-content: center;
-    }
-
-    .title {
-        font-size: 2.5rem;
-    }
-
-    .visual {
-        display: none;
-        /* Hide complex diagram on mobile for now, or simplify */
-    }
-}

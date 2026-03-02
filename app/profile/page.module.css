@@ -1,0 +1,240 @@
+.page {
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    padding: 5.5rem 1.5rem 4rem;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.loading {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 4rem 1rem;
+}
+
+/* Header */
+.header {
+    margin-bottom: 2.5rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.name {
+    color: var(--accent-primary);
+}
+
+.email {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* Section */
+.section {
+    margin-bottom: 2.5rem;
+}
+
+.sectionTitle {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.sectionHeader .sectionTitle {
+    margin-bottom: 0;
+}
+
+.viewAll {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--accent-primary);
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.viewAll:hover {
+    opacity: 0.85;
+}
+
+/* Stats grid */
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.statCard {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+    transition: border-color 0.2s;
+}
+
+.statCard:hover {
+    border-color: rgba(76, 201, 240, 0.2);
+}
+
+.statCardTotal {
+    border-color: rgba(76, 201, 240, 0.25);
+    background: rgba(76, 201, 240, 0.04);
+}
+
+.statValue {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+}
+
+.statLabel {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.statCard .easy { color: #22c55e; }
+.statCard .medium { color: #f59e0b; }
+.statCard .hard { color: #ef4444; }
+
+/* Table */
+.tableWrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-secondary);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.table th {
+    text-align: left;
+    padding: 0.85rem 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.problemLink {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.problemLink:hover {
+    color: var(--accent-primary);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.easy { color: #22c55e; }
+.medium { color: #f59e0b; }
+.hard { color: #ef4444; }
+
+.accepted {
+    color: var(--accent-secondary);
+    font-weight: 500;
+}
+
+.rejected {
+    color: var(--text-secondary);
+}
+
+.date {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* Empty state */
+.empty {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-secondary);
+}
+
+.empty p {
+    margin-bottom: 1rem;
+}
+
+.emptyLink {
+    font-weight: 500;
+    color: var(--accent-primary);
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.emptyLink:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+    .page {
+        padding: 4rem 1rem 3rem;
+    }
+
+    .statsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .statValue {
+        font-size: 1.5rem;
+    }
+
+    .table th,
+    .table td {
+        padding: 0.65rem 0.75rem;
+        font-size: 0.82rem;
+    }
+}

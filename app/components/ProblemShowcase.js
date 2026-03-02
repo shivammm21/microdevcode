@@ -55,12 +55,12 @@ export default function ProblemShowcase() {
                                 </div>
 
                                 <div className={styles.metrics}>
-                                    <div>
-                                        <span>Latency: </span>
+                                    <div className={styles.metricItem}>
+                                        <span className={styles.metricLabel}>Latency Target</span>
                                         <span className={styles.metricValue}>{problem.latency}</span>
                                     </div>
-                                    <div>
-                                        <span>Load: </span>
+                                    <div className={styles.metricItem}>
+                                        <span className={styles.metricLabel}>Throughput</span>
                                         <span className={styles.metricValue}>{problem.rps} req/s</span>
                                     </div>
                                 </div>
